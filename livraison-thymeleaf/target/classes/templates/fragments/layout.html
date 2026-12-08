@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="navbar" class="topbar">
+  <a class="brand" th:href="@{/dashboard}">📦 Gestion Livraison </a>
+  <nav th:if="${session.utilisateurConnecte != null}">
+    <a th:href="@{/dashboard}">Tableau de bord</a>
+    <a th:href="@{/commandes}" th:text="${session.utilisateurConnecte.livreur ? 'Mes livraisons' : (session.utilisateurConnecte.client ? 'Mes commandes' : 'Commandes')}">Commandes</a>
+    <a th:if="${session.utilisateurConnecte.staff}" th:href="@{/livreurs}">Livreurs</a>
+    <a th:if="${session.utilisateurConnecte.admin}" th:href="@{/utilisateurs}">Utilisateurs</a>
+    <span class="user"><span th:text="${session.utilisateurConnecte.nomComplet}">Nom</span> · <span class="badge" th:text="${session.utilisateurConnecte.role}">ROLE</span></span>
+    <form class="logout" th:action="@{/logout}" method="post"><button class="link-logout" type="submit">Déconnexion</button></form>
+  </nav>
+</header>
+
+<div th:fragment="messages">
+  <div class="alert alert-error" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+  <div class="alert alert-ok" th:if="${succes != null}" th:text="${succes}">Succès</div>
+</div>
+
+<footer th:fragment="footer" class="pied">
+  &copy; 2026 Livraison SIO &mdash; Système de gestion des livraisons
+</footer>
+
+</body>
+</html>

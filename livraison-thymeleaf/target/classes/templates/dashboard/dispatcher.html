@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tableau de bord dispatcher</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container">
+<div th:replace="~{fragments/layout :: messages}"></div>
+  <section class="hero">
+    <p class="eyebrow">DISPATCHER</p>
+    <h1>Bonjour <span th:text="${session.utilisateurConnecte.nomComplet}">Nom</span></h1>
+    <p>Vous suivez les commandes et les assignez aux livreurs.</p>
+    <a class="button" th:href="@{/commandes/nouveau}">+ Créer une commande</a>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Total des commandes</span><strong th:text="${stats.nbCommandes}">0</strong></article>
+    <article class="stat"><span>En attente</span><strong th:text="${stats.nbAttente}">0</strong></article>
+    <article class="stat"><span>Livrées</span><strong th:text="${stats.nbLivrees}">0</strong></article>
+    <article class="stat"><span>Livreurs enregistrés</span><strong th:text="${stats.nbLivreurs}">0</strong></article>
+  </section>
+
+  <section class="panel"><h2>Accès rapide</h2>
+    <div class="quick">
+      <a th:href="@{/commandes}">📋 Gérer les commandes <span>Créer, assigner et suivre</span></a>
+      <a th:href="@{/livreurs}">🛵 Suivre les livreurs <span>Disponibilité et nombre de livraisons</span></a>
+    </div>
+  </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

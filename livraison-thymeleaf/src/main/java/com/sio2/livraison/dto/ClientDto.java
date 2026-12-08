@@ -1,0 +1,14 @@
+package com.sio2.livraison.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class ClientDto {
+    private Long id;
+    private String nomComplet, email;
+
+    public ClientDto() {}
+    public Long getId() { return id; } public void setId(Long v) { id = v; }
+    public String getNomComplet() { return nomComplet; } public void setNomComplet(String v) { nomComplet = v; }
+    public String getEmail() { return email; } public void setEmail(String v) { email = v; }
+}

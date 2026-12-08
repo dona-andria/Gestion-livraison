@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Détail commande</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><div th:replace="~{fragments/layout :: navbar}"></div><main class="container narrow">
+<div th:replace="~{fragments/layout :: messages}"></div><p class="eyebrow">DÉTAIL</p><h1>Commande <span th:text="'#' + ${commande.id}"></span></h1>
+<div class="alert alert-error" th:if="${commande.statut == 'ANNULEE'}">Cette commande a été annulée.</div>
+<ol class="steps" th:if="${commande.statut != 'ANNULEE'}">
+<li th:classappend="${commande.statut == 'EN_ATTENTE'} ? 'current' : 'done'">En attente</li>
+<li th:classappend="${commande.statut == 'ASSIGNEE'} ? 'current' : (${commande.statut == 'EN_COURS' or commande.statut == 'LIVREE'} ? 'done' : '')">Assignée</li>
+<li th:classappend="${commande.statut == 'EN_COURS'} ? 'current' : (${commande.statut == 'LIVREE'} ? 'done' : '')">En cours</li>
+<li th:classappend="${commande.statut == 'LIVREE'} ? 'current' : ''">Livrée</li>
+</ol>
+<section class="panel detail-grid">
+<b>Client</b><span th:text="${commande.nomClient}"></span>
+<b>Départ</b><span th:text="${commande.adressePickup}"></span>
+<b>Destination</b><span th:text="${commande.adresseLivraison}"></span>
+<b>Statut</b><span><span class="badge" th:classappend="'st-' + ${commande.statut}" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(commande.statut,'_',' ')))}"></span></span>
+<b>Priorité</b><span><span class="badge" th:classappend="'pr-' + ${commande.priorite}" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(commande.priorite,'_',' ')))}"></span></span>
+<b>Colis</b><span th:text="${commande.tailleColis} + ' · ' + (${commande.typeColis} ?: 'type non précisé') + ' · ' + (${commande.poidsColis} ?: 0) + ' kg'"></span>
+<b>Distance</b><span th:text="${commande.distanceKm} + ' km'"></span>
+<b>Coût estimé</b><span th:text="${commande.coutLivraison} + ' Ar'"></span>
+<b>Livreur</b><span th:text="${commande.livreurNom != null ? commande.livreurNom : 'Pas encore assigné'}"></span>
+<b th:if="${commande.livreurTelephone != null}">Contact livreur</b><span th:if="${commande.livreurTelephone != null}" th:text="${commande.livreurTelephone}"></span>
+<b>Créée le</b><span th:text="${#temporals.format(commande.dateCreation, 'dd/MM/yyyy HH:mm')}"></span>
+<b th:if="${commande.dateLivraison != null}">Livrée le</b><span th:if="${commande.dateLivraison != null}" th:text="${#temporals.format(commande.dateLivraison, 'dd/MM/yyyy HH:mm')}"></span>
+<b>Notes</b><span th:text="${commande.notes} ?: '—'"></span>
+</section>
+
+<section class="panel" th:if="${staff and (commande.statut == 'EN_ATTENTE' or commande.statut == 'ASSIGNEE')}">
+  <h2>Assigner un livreur</h2>
+  <form class="inline-form" th:action="@{/commandes/{id}/assigner(id=${commande.id})}" method="post">
+    <select name="livreurId" required>
+      <option value="">-- Choisir un livreur --</option>
+      <option th:each="l : ${livreurs}" th:value="${l.id}" th:selected="${l.id == commande.livreurId}" th:text="${l.nomComplet + ' (' + l.statut + ')'}"></option>
+    </select>
+    <button class="button" type="submit">Assigner</button>
+  </form>
+</section>
+
+<section class="panel" th:if="${session.utilisateurConnecte.livreur and (commande.statut == 'ASSIGNEE' or commande.statut == 'EN_COURS')}">
+  <h2>Avancement</h2>
+  <form th:if="${commande.statut == 'ASSIGNEE'}" th:action="@{/commandes/{id}/statut(id=${commande.id})}" method="post"><input type="hidden" name="statut" value="EN_COURS"><button class="button" type="submit">Démarrer la livraison</button></form>
+  <form th:if="${commande.statut == 'EN_COURS'}" th:action="@{/commandes/{id}/statut(id=${commande.id})}" method="post"><input type="hidden" name="statut" value="LIVREE"><button class="button" type="submit">Marquer comme livrée</button></form>
+</section>
+
+<section class="panel" th:if="${session.utilisateurConnecte.client and (commande.statut == 'EN_ATTENTE' or commande.statut == 'ASSIGNEE')}">
+  <h2>Annulation</h2>
+  <form th:action="@{/commandes/{id}/statut(id=${commande.id})}" method="post" onsubmit="return confirm('Annuler cette commande ?')"><input type="hidden" name="statut" value="ANNULEE"><button class="link-danger" type="submit">Annuler la commande</button></form>
+</section>
+
+<p><a class="button" th:if="${session.utilisateurConnecte.staff or (session.utilisateurConnecte.client and commande.statut == 'EN_ATTENTE')}" th:href="@{/commandes/{id}/modifier(id=${commande.id})}">Modifier</a> <a class="button secondary" th:href="@{/commandes}">Retour</a></p></main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

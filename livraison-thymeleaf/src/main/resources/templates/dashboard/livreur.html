@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mes livraisons</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container">
+<div th:replace="~{fragments/layout :: messages}"></div>
+  <section class="hero">
+    <p class="eyebrow">ESPACE LIVREUR</p>
+    <h1>Bonjour <span th:text="${session.utilisateurConnecte.nomComplet}">Nom</span></h1>
+    <p>Retrouvez les livraisons qui vous sont assignées et mettez à jour leur avancement.</p>
+    <a class="button" th:href="@{/commandes}">Voir mes livraisons</a>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Mes livraisons</span><strong th:text="${stats.nbCommandes}">0</strong></article>
+    <article class="stat"><span>À démarrer</span><strong th:text="${stats.nbAssignees}">0</strong></article>
+    <article class="stat"><span>En cours</span><strong th:text="${stats.nbEnCours}">0</strong></article>
+    <article class="stat"><span>Livrées</span><strong th:text="${stats.nbLivrees}">0</strong></article>
+  </section>
+
+  <section class="panel"><h2>Accès rapide</h2>
+    <div class="quick">
+      <a th:href="@{/commandes}">📋 Mes livraisons <span>Démarrez et clôturez vos courses</span></a>
+    </div>
+  </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

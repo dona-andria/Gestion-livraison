@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Commandes</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<div th:replace="~{fragments/layout :: navbar}"></div><main class="container">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="page-title"><div><p class="eyebrow">SUIVI</p><h1 th:text="${session.utilisateurConnecte.livreur ? 'Mes livraisons' : (session.utilisateurConnecte.client ? 'Mes commandes' : 'Commandes de livraison')}">Commandes</h1></div><a class="button" th:unless="${session.utilisateurConnecte.livreur}" th:href="@{/commandes/nouveau}">+ Nouvelle commande</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>N°</th><th th:unless="${session.utilisateurConnecte.client}">Client</th><th>Départ</th><th>Destination</th><th>Priorité</th><th>Statut</th><th th:unless="${session.utilisateurConnecte.livreur}">Livreur</th><th>Coût (Ar)</th><th>Actions</th></tr></thead><tbody>
+<tr th:each="c : ${commandes}">
+<td th:text="${c.id}"></td>
+<td th:unless="${session.utilisateurConnecte.client}" th:text="${c.nomClient}"></td>
+<td th:text="${c.adressePickup}"></td><td th:text="${c.adresseLivraison}"></td><td><span class="badge" th:classappend="'pr-' + ${c.priorite}" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(c.priorite,'_',' ')))}"></span></td>
+<td><span class="badge" th:classappend="'st-' + ${c.statut}" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(c.statut,'_',' ')))}"></span></td>
+<td th:unless="${session.utilisateurConnecte.livreur}" th:text="${c.livreurNom != null ? c.livreurNom : '—'}"></td>
+<td th:text="${c.coutLivraison}"></td>
+<td class="actions"><a th:href="@{/commandes/{id}(id=${c.id})}">Détail</a>
+<a th:if="${session.utilisateurConnecte.staff or (session.utilisateurConnecte.client and c.statut == 'EN_ATTENTE')}" th:href="@{/commandes/{id}/modifier(id=${c.id})}">Modifier</a>
+<form th:if="${session.utilisateurConnecte.admin}" th:action="@{/commandes/{id}/supprimer(id=${c.id})}" method="post" onsubmit="return confirm('Supprimer cette commande ?')"><button class="link-danger">Supprimer</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(commandes)}"><td colspan="9" class="empty">Aucune commande à afficher.</td></tr>
+</tbody></table></div></main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

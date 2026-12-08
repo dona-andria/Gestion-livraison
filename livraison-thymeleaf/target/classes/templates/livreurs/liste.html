@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Livreurs</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<div th:replace="~{fragments/layout :: navbar}"></div><main class="container">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="page-title"><div><p class="eyebrow">ÉQUIPE</p><h1>Livreurs</h1></div><a class="button" th:if="${session.utilisateurConnecte.admin}" th:href="@{/utilisateurs/nouveau(role='LIVREUR')}">+ Nouveau livreur</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>N°</th><th>Nom</th><th>Contact</th><th>Statut</th><th>Livraisons</th><th>Note</th></tr></thead><tbody>
+<tr th:each="l : ${livreurs}"><td th:text="${l.id}"></td><td th:text="${l.nomComplet}"></td><td><span th:text="${l.telephone}"></span> <small th:text="${l.email}"></small></td>
+<td><form class="inline-form" th:action="@{/livreurs/{id}/statut(id=${l.id})}" method="post"><select name="statut" onchange="this.form.submit()">
+<option value="DISPONIBLE" th:selected="${l.statut == 'DISPONIBLE'}">Disponible</option><option value="EN_LIVRAISON" th:selected="${l.statut == 'EN_LIVRAISON'}">En livraison</option><option value="EN_PAUSE" th:selected="${l.statut == 'EN_PAUSE'}">En pause</option><option value="INDISPONIBLE" th:selected="${l.statut == 'INDISPONIBLE'}">Indisponible</option></select></form></td>
+<td th:text="${l.nbLivraisons}"></td><td th:text="${l.noteMoyenne}"></td></tr>
+<tr th:if="${#lists.isEmpty(livreurs)}"><td colspan="6" class="empty">Aucun livreur. Créez un compte avec le rôle LIVREUR.</td></tr>
+</tbody></table></div></main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

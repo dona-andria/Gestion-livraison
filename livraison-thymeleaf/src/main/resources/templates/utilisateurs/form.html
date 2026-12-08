@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compte utilisateur</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<div th:replace="~{fragments/layout :: navbar}"></div><main class="container narrow">
+<div th:replace="~{fragments/layout :: messages}"></div><p class="eyebrow">COMPTE</p><h1 th:text="${compte.id == null ? 'Créer un compte' : 'Modifier le compte'}"></h1>
+<div class="alert alert-error" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+<form class="panel form-grid" th:action="@{/utilisateurs/enregistrer}" th:object="${compte}" method="post"><input type="hidden" th:field="*{id}">
+<label>Nom<input required th:field="*{nom}"></label><label>Prénom<input required th:field="*{prenom}"></label>
+<label>Adresse e-mail<input type="email" required th:field="*{email}"></label><label>Téléphone<input maxlength="20" th:field="*{telephone}"></label>
+<label>Rôle<select th:field="*{role}"><option value="CLIENT">Client</option><option value="LIVREUR">Livreur</option><option value="DISPATCHER">Dispatcher</option><option value="ADMIN">Administrateur</option></select></label>
+<label><span th:text="${compte.id == null ? 'Mot de passe' : 'Nouveau mot de passe (vide = inchangé)'}">Mot de passe</span><input type="password" name="motDePasse" minlength="6" maxlength="72" th:required="${compte.id == null}"></label>
+<label class="check full"><input type="checkbox" th:field="*{actif}"> Compte actif</label>
+<div class="form-actions full"><button class="button" type="submit">Enregistrer</button><a class="button secondary" th:href="@{/utilisateurs}">Annuler</a></div></form></main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

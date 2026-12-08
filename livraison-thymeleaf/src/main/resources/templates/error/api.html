@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Erreur</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container narrow">
+<div th:replace="~{fragments/layout :: messages}"></div>
+  <p class="eyebrow">ERREUR</p>
+  <h1 th:text="${titre}">Erreur</h1>
+  <section class="panel"><p th:text="${message}">Message</p></section>
+  <p><a class="button secondary" th:href="@{/}">Retour au tableau de bord</a></p>
+</main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

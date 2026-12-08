@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mon espace client</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container">
+<div th:replace="~{fragments/layout :: messages}"></div>
+  <section class="hero">
+    <p class="eyebrow">ESPACE CLIENT</p>
+    <h1>Bonjour <span th:text="${session.utilisateurConnecte.nomComplet}">Nom</span></h1>
+    <p>Passez et suivez vos commandes de livraison.</p>
+    <a class="button" th:href="@{/commandes/nouveau}">+ Créer une commande</a>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Mes commandes</span><strong th:text="${stats.nbCommandes}">0</strong></article>
+    <article class="stat"><span>En attente</span><strong th:text="${stats.nbAttente}">0</strong></article>
+    <article class="stat"><span>En cours de livraison</span><strong th:text="${stats.nbAssignees + stats.nbEnCours}">0</strong></article>
+    <article class="stat"><span>Livrées</span><strong th:text="${stats.nbLivrees}">0</strong></article>
+  </section>
+
+  <section class="panel"><h2>Accès rapide</h2>
+    <div class="quick">
+      <a th:href="@{/commandes/nouveau}">➕ Nouvelle commande <span>Indiquez le ramassage et la destination</span></a>
+      <a th:href="@{/commandes}">📋 Mes commandes <span>Suivez l’avancement de vos colis</span></a>
+    </div>
+  </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>

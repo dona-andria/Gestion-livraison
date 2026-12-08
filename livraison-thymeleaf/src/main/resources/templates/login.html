@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connexion</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container narrow auth">
+  <p class="eyebrow">ACCÈS</p><h1>Connexion</h1>
+  <div class="alert alert-error" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+  <div class="alert alert-error" th:if="${param.expire != null}">Votre session a expiré, reconnectez-vous.</div>
+  <div class="alert alert-ok" th:if="${param.deconnecte != null}">Vous êtes déconnecté.</div>
+  <div class="alert alert-ok" th:if="${param.inscrit != null}">Compte créé, vous pouvez vous connecter.</div>
+  <form class="panel form-grid" th:action="@{/login}" method="post">
+    <label class="full">Adresse e-mail<input type="email" name="email" required autofocus></label>
+    <label class="full">Mot de passe<input type="password" name="motDePasse" required></label>
+    <div class="form-actions full"><button class="button" type="submit">Se connecter</button></div>
+    <p class="muted full">Pas encore de compte ? <a th:href="@{/inscription}">Créer un compte client</a></p>
+  </form>
+</main><div th:replace="~{fragments/layout :: footer}"></div>
+</body></html>
